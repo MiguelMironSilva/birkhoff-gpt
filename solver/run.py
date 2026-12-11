@@ -4,12 +4,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from itertools import chain
+from threading import Event
 from check import check
 from count import count
 
@@ -33,8 +32,9 @@ def read_case(folder):
     matrix = data['matrix']
     require(len(matrix) == 5 and all(len(r) == 5 for r in matrix), 'Expected 5 by 5')
     require(config['case'] == data['case'], 'Unexpected input identifier')
+    require(all(type(config[k]) is int for k in ('terms','parts')), 'Expected integer counts')
     require(10 <= config['terms'] <= 13 and 1 <= config['parts'] <= 65536, 'Unsupported plan')
-    require(0 < data['scale'] <= 10000, 'Unsupported scale')
+    require(config['terms'] <= data['scale'] <= 10000, 'Unsupported scale')
     for line in [*matrix, *zip(*matrix)]:
         require(all(type(x) is int and x > 0 for x in line) and sum(line) == data['scale'], 'Invalid margin')
     for key in ('rows', 'columns'):
@@ -66,7 +66,7 @@ def parse(engine, result, part, parts, matrix):
         require(len(p)==25 and p[:3]==['part', f'{part}/{parts}', 'supports']
                 and p[4]=='graphs' and p[6]=='nodes' and p[17::2]==['leaves','positive','unresolved','cpu'],
                 'Unexpected search format')
-        require(int(p[21+1])==0 and p[5]==p[7], 'Incomplete enumeration')
+        require(int(p[22])==0 and p[5]==p[7], 'Incomplete enumeration')
         return [int(p[i]) for i in (3,5,18,20)]
     else:
         require(not err, 'Audit diagnostic')
@@ -103,27 +103,37 @@ def run(folder, engine, mode, base, jobs):
     else:
         require(mode != 'report' and not any(folder_out.iterdir()), 'Missing manifest')
         atomic(manifest, json.dumps(metadata, indent=2)+'\n')
-    supports, expected = count(lines[0], lines[1], k)
+    supports, expected = count(lines[0], lines[1], k, engine, parts)
+    print('Expected', supports, 'supports and', sum(expected), 'multigraphs')
+    require(not list(folder_out.glob('stop-*')), 'Review the saved stop condition before resuming')
     tsv = folder_out / 'counts.tsv'
     records = {}
     if tsv.exists():
         for row in tsv.read_text().splitlines()[1:]:
             i, ns, graphs, tested, fixed = map(int, row.split())
-            require(i not in records and 0 <= i < parts and ns==supports and min(graphs,tested,fixed)>=0, 'Invalid part')
+            require(i not in records and 0 <= i < parts and ns==supports
+                    and graphs==expected[i] and tested>=fixed>=0, 'Invalid part')
             records[i] = [ns, graphs, tested, fixed]
     pending = [i for i in range(parts) if i not in records]
     if pending and mode != 'report':
         binpath = ROOT / 'build' / (engine+'-'+key[:16])
         binpath.parent.mkdir(exist_ok=True)
         subprocess.run(['g++', *flags, str(source), '-o', str(binpath)], check=True)
+        stopped = Event()
+
         def work(i):
+            if stopped.is_set():
+                raise RuntimeError('A different part stopped. Inspect its output.')
             cmd = [str(binpath), str(i), str(parts), *args]
             r = subprocess.run(cmd, input=' '.join(map(str, chain.from_iterable(lines))), text=True,
                                capture_output=True)
             try:
                 r.check_returncode()
-                return i, parse(engine, r, i, parts, matrix)
+                row = parse(engine, r, i, parts, matrix)
+                require(row[:2] == [supports, expected[i]], 'Wrong number of graphs')
+                return i, row
             except Exception:
+                stopped.set()
                 atomic(folder_out / f'stop-{i}.txt', r.stdout + '\n' + r.stderr)
                 raise
         with ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -135,7 +145,7 @@ def run(folder, engine, mode, base, jobs):
                 print(engine, len(records), '/', parts, flush=True)
     totals = [sum(r[i] for r in records.values()) for i in (1,2,3)]
     print(plan['case'], engine, f'{len(records)}/{parts}', 'graphs, equations, checks', totals, flush=True)
-    require(len(records)==parts and totals[0]==expected and not list(folder_out.glob('stop-*')),
+    require(len(records)==parts and totals[0]==sum(expected) and not list(folder_out.glob('stop-*')),
             'Sweep incomplete or flagged for review')
 
 
@@ -145,9 +155,12 @@ if __name__ == '__main__':
     cli.add_argument('mode', choices=['resume','report','replay'])
     cli.add_argument('--engine', choices=ENGINES+['both'], default='both')
     cli.add_argument('--jobs', type=int, default=2)
+    cli.add_argument('--output', type=Path, help='Use a specific checkpoint directory for resume or report')
     opt = cli.parse_args()
     folder = opt.problem.resolve()
-    base = folder / 'checkpoints'
+    base = opt.output or folder / 'checkpoints'
+    if opt.output and opt.mode=='replay':
+        cli.error('Use resume for an explicit checkpoint directory')
     if opt.mode == 'replay':
         (ROOT/'build').mkdir(exist_ok=True)
         base = Path(tempfile.mkdtemp(prefix='replay-', dir=ROOT/'build'))

@@ -11,3 +11,7 @@ Scoring beam candidates by residual entry lengths did not produce a 14-term answ
 ## Lower bound
 
 We are testing 13 terms separately with column and row projections. All cells are positive. The configured orders are in [plan.json](plan.json). The saved parts are in [checkpoints](checkpoints). Only a complete sweep without an unresolved branch supports exclusion.
+
+## Column sweep
+
+The column order is 2, 0, 4, 1, 3. The two selected columns have no equal proper subset sums. There are 1,096, 6,028, 15,304, 23,658 and 24,708 eligible supports of sizes 9 through 13 respectively. This gives 70,794 supports and 3,187,348 multigraphs. All 128 parts finished with zero solutions and no unresolved leaf. There were 2,856,930,051 last-parameter equations and 296,616,431 fixed-weight checks, counting repetitions. The independently computed part sizes agree with all [saved counts](checkpoints/search/counts.tsv).

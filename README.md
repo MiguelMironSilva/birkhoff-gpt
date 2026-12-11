@@ -18,12 +18,13 @@ Use Linux, GCC with C++20 support, Python 3.10+ and Bash. No third-party librari
 ```bash
 python3 solver/check.py problems/birkhoff-dense-5-2
 python3 solver/check.py problems/birkhoff-dense-5-5
+python3 solver/construct.py problems/birkhoff-dense-5-5
 tests/run.sh
 python3 solver/run.py problems/birkhoff-dense-5-5 report
 python3 solver/run.py problems/birkhoff-dense-5-5 replay --jobs 2
 ```
 
-The checker compares every entry of the reconstructed matrix. The report reads existing checkpoints and independently counts the expected cases. A replay starts both exact searches again in a fresh build directory. Use `resume` in place of `replay` to complete the tracked run. For the original case run `problems/birkhoff-dense-5-2/reproduce.sh`.
+The checker compares every entry of the reconstructed matrix. The report reads existing checkpoints and independently counts the expected cases. A replay starts both exact searches again in a fresh build directory. Resume an interrupted replay with the same problem and the arguments `resume --output PATH_PRINTED_AT_START`. Use `resume` in place of `replay` to complete the tracked run. For the original case run `problems/birkhoff-dense-5-2/reproduce.sh`.
 
 ## Scope
 

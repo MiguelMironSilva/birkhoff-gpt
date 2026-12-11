@@ -1,0 +1,23 @@
+{
+  "case": "B5_25_5",
+  "engine": "audit",
+  "terms": 13,
+  "source_sha256": "3ee76aeab9d6c025a73a4b36815ebdee9e3e45344ad7267e4ca4e9f906c6517d",
+  "run_sha256": "f90ff05fb16808d0d366f9cc2df787d606309988082d20102427fcc7203410a5",
+  "columns_or_rows": [
+    4,
+    2,
+    3,
+    0,
+    1
+  ],
+  "parts": 128,
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-DTERMS=13",
+    "-fsanitize=signed-integer-overflow",
+    "-fno-sanitize-recover=all"
+  ]
+}

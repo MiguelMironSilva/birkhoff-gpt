@@ -7,7 +7,8 @@ to locate the part containing a planted witness.
 import itertools
 import json
 import subprocess
-from planted import ROOT, check, examples, order
+from planted import ROOT, check, examples
+import sys
 from count import margin_sets
 
 
@@ -28,7 +29,7 @@ def parts(lines, rows):
     primary, audit = 0, 1
     target = mask(plant)
     for vec in itertools.product(*ranges):
-        if not 9 <= sum(m.bit_count() for m in vec) <= 13:
+        if not 9 <= sum(m.bit_count() for m in vec) <= len(rows):
             continue
         for positions, minimum in tests:
             u = 0
@@ -42,23 +43,24 @@ def parts(lines, rows):
     return primary, audit
 
 
-def run():
-    for idx, (signature, lines, rows) in enumerate(examples()):
+def run(k):
+    order = (2, 0, 4, 1, 3)
+    for idx, (signature, lines, rows) in enumerate(examples(k)):
         if idx not in (0, 4, 5):
             continue
         a, b = parts(lines, rows)
         raw = ' '.join(str(v) for line in lines for v in line)
-        test = subprocess.run([str(ROOT / 'build/control_search'), str(a), '1048576'],
+        test = subprocess.run([str(ROOT / 'build/control_search'), str(a), '1048576', '20413'],
                               text=True, input=raw, capture_output=True, check=True)
         candidate = json.loads(test.stdout.splitlines()[-1])
         matrix = [[line[order.index(c)] for c in range(5)] for line in zip(*lines)]
-        assert check(candidate, matrix) == 13
+        assert check(candidate, matrix) == k
         raw = ' '.join(str(v) for j in [0,1,3,4,2] for v in lines[j])
         test = subprocess.run([str(ROOT / 'build/control_audit'), str(b), '1048576'],
                               text=True, input=raw, capture_output=True)
         assert test.returncode == 1 and test.stderr.startswith('potential solution'), test
-        print(f'Passed both end-to-end controls for {signature}, partitions {a}, {b}')
+        print(f'Passed both end-to-end controls for k={k}, {signature}, partitions {a}, {b}')
 
 
 if __name__ == '__main__':
-    run()
+    run(int(sys.argv[1]) if len(sys.argv)>1 else 13)

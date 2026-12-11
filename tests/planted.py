@@ -32,25 +32,25 @@ def sums(v):
     return {sum(y) for i in range(1, 5) for y in itertools.combinations(v, i)}
 
 
-def examples():
+def examples(k=13):
     cases = set()
     for trial in range(100000):
-        rows = rng.sample(perms, 13)
-        cuts = [0] + sorted(rng.sample(range(1, 10000), 12)) + [10000]
+        rows = rng.sample(perms, k)
+        cuts = [0] + sorted(rng.sample(range(1, 10000), k-1)) + [10000]
         w = [b-a for a, b in zip(cuts, cuts[1:])]
         columns = [[sum(t for p, t in zip(rows, w) if p[c] == r)
                     for r in range(5)] for c in range(5)]
         if any(min(x) == 0 for x in columns) or sums(columns[0]) & sums(columns[1]):
             continue
         vectors = [[int(x == r) for x in p for r in range(5)] for p in rows]
-        if rank_mod_p(vectors) != 13:
+        if rank_mod_p(vectors) != k:
             continue
         case = len({p[:2] for p in rows}), rank_mod_p([v[:15] for v in vectors])
         if case in cases:
             continue
         cases.add(case)
         yield case, columns, rows
-        if len(cases) == 12:
+        if len(cases) == (12 if k==13 else 1):
             return
     raise RuntimeError('too few tests')
 
