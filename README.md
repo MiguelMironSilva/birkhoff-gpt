@@ -7,7 +7,7 @@ How few weighted one-to-one assignments reproduce a given table **exactly**? We 
 | Instance | Published interval | Project result | Evidence |
 |---|---:|---|---|
 | B5_25_2 | 13–14 | 14 by exhaustive search | [Imported study](problems/birkhoff-dense-5-2/README.md) |
-| B5_25_5 | 13–14 | 14-term upper bound, searches running | [Research log](problems/birkhoff-dense-5-5/PROGRESS.md) |
+| B5_25_5 | 13–14 | 14 by exhaustive search | [Proof and replay](problems/birkhoff-dense-5-5/PROOF.md) |
 
 The original [B5_25_2 repository](https://github.com/MiguelMironSilva/birkhoff-dense-5-2/tree/89706c22d9af8c0096cc68141e6c53198ff7df0c) remains separate. Its tracked tree is preserved at `problems/birkhoff-dense-5-2`, including the original programs, tests and logs.
 
@@ -20,6 +20,7 @@ python3 solver/check.py problems/birkhoff-dense-5-2
 python3 solver/check.py problems/birkhoff-dense-5-5
 python3 solver/construct.py problems/birkhoff-dense-5-5
 tests/run.sh
+tests/release.sh
 python3 solver/run.py problems/birkhoff-dense-5-5 report
 python3 solver/run.py problems/birkhoff-dense-5-5 replay --jobs 2
 ```

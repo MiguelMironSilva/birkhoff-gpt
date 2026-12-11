@@ -1,5 +1,9 @@
-# Session state
+# Paused after B5_25_5
 
-The imported 5-2 study is complete. The only active target is 5-5. Keep all other instances on hold. Review the dashboard and the per-problem log before running anything. Resume with `python3 solver/run.py problems/birkhoff-dense-5-5 resume` if interrupted. Do not run two writers on one checkpoint directory. Never commit site credentials, lease files or private tokens.
+11 December 2026. **Wait for the owner before starting another benchmark.** No calculations or site leases remain active.
 
-After each new solution, finish verification, publish the result with a release tag and pause for the owner's response before starting another instance.
+- The [original 5-2 work](problems/birkhoff-dense-5-2/README.md) is preserved unchanged.
+- The [5-5 computation](problems/birkhoff-dense-5-5/PROOF.md) establishes an integer minimum of 14. Both projections finished with no undecided cases. Solve Open Problems accepted our 14-term construction as a record match. The site does not verify the lower bound.
+- Run `tests/release.sh` for the saved evidence, `tests/run.sh` for the controls or the case-specific replay instructions for a new exhaustive run.
+
+Consult the [dashboard](DASHBOARD.md) and [roadmap](ROADMAP.md) after authorization to continue. Recheck current records before selecting one target. Never store private tokens, lease files or site credentials in Git. Publish a tagged release and pause again after each new solution.

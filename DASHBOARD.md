@@ -1,6 +1,6 @@
 # Birkhoff benchmark dashboard
 
-**375 instances** · 213 with matching published bounds · 1 closed here · 161 remaining gaps
+**375 instances** · 213 with matching published bounds · 2 closed here · 160 remaining gaps
 
 [Challenge subset](benchmarks/challenges.md) · [Download CSV](benchmarks/dashboard.csv) · [Sources and definitions](benchmarks/README.md)
 
@@ -11,7 +11,7 @@ Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates mat
 | Case | Published bounds | Site best | Project bounds | Verification |
 |---|---:|---:|---:|---|
 | [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](problems/birkhoff-dense-5-2/README.md) |
-| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-5/PROGRESS.md) |
+| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-5/PROOF.md) |
 
 ## Dense matrices
 
@@ -53,7 +53,7 @@ Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates mat
 | [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](problems/birkhoff-dense-5-2/README.md) |
 | [B5_25_3](https://solveopenproblems.com/p/birkhoff-dense-5-3) | 14 | 14 | — | Published optimum |
 | [B5_25_4](https://solveopenproblems.com/p/birkhoff-dense-5-4) | 13 | 13 | — | Published optimum |
-| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-5/PROGRESS.md) |
+| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-5/PROOF.md) |
 | [B5_25_6](https://solveopenproblems.com/p/birkhoff-dense-5-6) | 12–14 | 14 | — | Unexamined |
 | [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
 | [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |

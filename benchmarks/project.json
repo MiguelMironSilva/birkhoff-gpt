@@ -6,9 +6,9 @@
     "evidence": "problems/birkhoff-dense-5-2/README.md"
   },
   "B5_25_5": {
-    "lower": 13,
+    "lower": 14,
     "upper": 14,
-    "status": "Witness verified, search running",
-    "evidence": "problems/birkhoff-dense-5-5/PROGRESS.md"
+    "status": "Computed optimum",
+    "evidence": "problems/birkhoff-dense-5-5/PROOF.md"
   }
 }
