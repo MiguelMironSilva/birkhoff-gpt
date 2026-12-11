@@ -1,0 +1,5 @@
+/build/
+__pycache__/
+.solve/
+credentials.json
+.env
