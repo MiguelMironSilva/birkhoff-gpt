@@ -18,3 +18,13 @@ We ran both projections with `--terms 12`. Each standalone sweep finished its 12
 | [Rows](checkpoints-12/audit/counts.tsv) | 47,306 | 724,594 | 116,037,944 | 32,339 |
 
 The two sweeps test the same mathematical question. Equation and check counts include repeated calls. The 13-term test uses the same matrix and orders in a separate checkpoint directory.
+
+## Controls
+
+Both engines passed the positive controls, including all six end-to-end examples for term counts 10–13. The [projection tests](../../tests/projections.py) also planted solutions using the exact line orders for this case. The 12-term example had rank 11 after three lines. The two 13-term examples reached ranks 10 and 13. Both programs detected all three solutions. The interruption, duplicate part and stale manifest tests passed.
+
+The computations used two workers under Linux x86-64, GCC 14.2 and Python 3.12. The C++ programs are unchanged from v1.1.0. The Python driver now accepts a term count override to keep the two sets of logs separate.
+
+## Thirteen terms, column search
+
+The [column run](checkpoints/search/counts.tsv) finished all 128 parts with no solutions or unresolved systems. With columns in order 3, 0, 4, 1, 2, the support counts for sizes 9–13 were 1,076, 5,918, 15,024, 23,223 and 24,254. These 69,495 supports gave 3,129,094 multigraphs. The program tested 2,589,498,164 final equations and ran 302,609,358 fixed-weight checks. The independent count matched all 128 part sizes.
