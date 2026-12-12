@@ -13,3 +13,9 @@ The first sweep projects onto columns 2 and 1, the second onto rows 4 and 1. Bot
 ## Constructive search
 
 The beam search used the input matrix alone. Width 500 and seeds 0–8 did not reach 14. Width 1,500 and seed 1 recovered the published weighted terms, with the first two in reverse order. A repeated construction provides an upper bound only.
+
+At width 1,500 with seed 8 the same program produced [a distinct witness](data/witness.json) with zero weighted terms in common with the supplied baseline. The weights sum to 10,000. The independent Python checker reconstructed all 25 entries and the local challenge verifier scored it at 14. Rebuilding it with the command below gave a byte-for-byte match.
+
+```bash
+python3 solver/construct.py problems/birkhoff-dense-5-10 --width 1500 --seed 8
+```

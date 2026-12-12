@@ -1,6 +1,6 @@
 # Bounds and provenance
 
-The [dashboard](../DASHBOARD.md) covers every row of Table 8 in [András Czégel, Exact minimum Birkhoff decompositions of doubly stochastic matrices with finite precision, arXiv 2610.25837v2](https://arxiv.org/html/2610.25837v2#A4.T8). The files are a snapshot dated 11 December 2026. A solution uses positive weights in the integer units of its own input matrix.
+The [dashboard](../DASHBOARD.md) covers every row of Table 8 in [András Czégel, Exact minimum Birkhoff decompositions of doubly stochastic matrices with finite precision, arXiv 2610.25837v2](https://arxiv.org/html/2610.25837v2#A4.T8). On 12 December 2026 we rechecked the arXiv version, the QOBLIB commit and the current best scores on all 30 challenges. They match the 11 December snapshot. A solution uses positive weights in the integer units of its own input matrix.
 
 - [table8.csv](table8.csv) records the bound and length columns for 375 instances. To reconstruct it, run `python3 benchmarks/import_table.py PATH_TO_ARXIV_V2_HTML` on the arXiv HTML download.
 - [mip.csv](mip.csv) records the Best Objective Value and Optimality Bound columns of [Maximilian Schicker's QOBLIB submissions](https://github.com/ZIB-AOPT/QOBLIB/tree/55384509a610f040bea517a6c16079ce5c4edf0d/03-birkhoff/submissions/20260111_MIP_Schicker) for the 20 dense cases of order five and six. Each source is CASE/CASE_summary.csv. Published bounds combine the larger lower bound and smaller upper bound across these sources.

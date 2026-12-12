@@ -4,17 +4,12 @@
 
 Bounds refer to positive integer weights. Published optima incorporate Schicker's results on dense 5 × 5 cases. A site score verifies a construction only.
 
+## Remaining gaps
+
 | Case | Published bounds | Site best | Project bounds | Verification |
 |---|---:|---:|---:|---|
-| [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](../problems/birkhoff-dense-5-2/README.md) |
-| [B5_25_3](https://solveopenproblems.com/p/birkhoff-dense-5-3) | 14 | 14 | — | Published optimum |
-| [B5_25_4](https://solveopenproblems.com/p/birkhoff-dense-5-4) | 13 | 13 | — | Published optimum |
-| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](../problems/birkhoff-dense-5-5/PROOF.md) |
 | [B5_25_6](https://solveopenproblems.com/p/birkhoff-dense-5-6) | 12–14 | 14 | — | Unexamined |
-| [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
-| [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |
-| [B5_25_9](https://solveopenproblems.com/p/birkhoff-dense-5-9) | 14 | 14 | — | Published optimum |
-| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | — | Unexamined |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](../problems/birkhoff-dense-5-10/PROGRESS.md) |
 | [B6_36_1](https://solveopenproblems.com/p/birkhoff-dense-6-1) | 14–19 | 19 | — | Unexamined |
 | [B6_36_2](https://solveopenproblems.com/p/birkhoff-dense-6-2) | 14–19 | 19 | — | Unexamined |
 | [B6_36_3](https://solveopenproblems.com/p/birkhoff-dense-6-3) | 13–19 | 19 | — | Unexamined |
@@ -36,3 +31,15 @@ Bounds refer to positive integer weights. Published optima incorporate Schicker'
 | [B8_64_5](https://solveopenproblems.com/p/birkhoff-dense-8-5) | 16–30 | 30 | — | Unexamined |
 | [B8_64_6](https://solveopenproblems.com/p/birkhoff-dense-8-6) | 15–30 | 30 | — | Unexamined |
 | [B8_64_7](https://solveopenproblems.com/p/birkhoff-dense-8-7) | 16–30 | 30 | — | Unexamined |
+
+## Matching bounds
+
+| Case | Published bounds | Site best | Project bounds | Verification |
+|---|---:|---:|---:|---|
+| [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](../problems/birkhoff-dense-5-2/README.md) |
+| [B5_25_3](https://solveopenproblems.com/p/birkhoff-dense-5-3) | 14 | 14 | — | Published optimum |
+| [B5_25_4](https://solveopenproblems.com/p/birkhoff-dense-5-4) | 13 | 13 | — | Published optimum |
+| [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](../problems/birkhoff-dense-5-5/PROOF.md) |
+| [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
+| [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |
+| [B5_25_9](https://solveopenproblems.com/p/birkhoff-dense-5-9) | 14 | 14 | — | Published optimum |

@@ -4,7 +4,7 @@
 
 [Challenge subset](benchmarks/challenges.md) · [Download CSV](benchmarks/dashboard.csv) · [Sources and definitions](benchmarks/README.md)
 
-Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates matching bounds. A dash means no entry for that source. Linked case names open the challenge. Project results link to the evidence.
+Snapshot of 12 December 2026. Bounds are inclusive. A single value indicates matching bounds. A dash means no entry for that source. Linked case names open the challenge. Project results link to the evidence.
 
 ## Project results
 
@@ -12,6 +12,33 @@ Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates mat
 |---|---:|---:|---:|---|
 | [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](problems/birkhoff-dense-5-2/README.md) |
 | [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-5/PROOF.md) |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-10/PROGRESS.md) |
+
+## Remaining gaps
+
+Only sizes with an open interval in the tracked sources appear here. The site subset is included in the benchmark total.
+
+| Family | Size | Remaining gaps | Also on site |
+|---|---:|---:|---:|
+| Dense | [5 × 5](#dense-5--5) | 2 | 2 |
+| Dense | [6 × 6](#dense-6--6) | 10 | 10 |
+| Dense | [7 × 7](#dense-7--7) | 10 | 5 |
+| Dense | [8 × 8](#dense-8--8) | 10 | 6 |
+| Dense | [9 × 9](#dense-9--9) | 10 | 0 |
+| Dense | [10 × 10](#dense-10--10) | 10 | 0 |
+| Dense | [11 × 11](#dense-11--11) | 10 | 0 |
+| Dense | [12 × 12](#dense-12--12) | 10 | 0 |
+| Dense | [13 × 13](#dense-13--13) | 10 | 0 |
+| Dense | [14 × 14](#dense-14--14) | 10 | 0 |
+| Dense | [15 × 15](#dense-15--15) | 10 | 0 |
+| Dense | [16 × 16](#dense-16--16) | 10 | 0 |
+| Dense | [24 × 24](#dense-24--24) | 10 | 0 |
+| Dense | [32 × 32](#dense-32--32) | 10 | 0 |
+| Dense | [48 × 48](#dense-48--48) | 10 | 0 |
+| Dense | [64 × 64](#dense-64--64) | 10 | 0 |
+| Dense | [100 × 100](#dense-100--100) | 5 | 0 |
+| Sparse | [100 × 100](#sparse-100--100) | 3 | 0 |
+| **Total** | | **160** | **23** |
 
 ## Dense matrices
 
@@ -58,7 +85,7 @@ Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates mat
 | [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
 | [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |
 | [B5_25_9](https://solveopenproblems.com/p/birkhoff-dense-5-9) | 14 | 14 | — | Published optimum |
-| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | — | Unexamined |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-10/PROGRESS.md) |
 
 ### Dense 6 × 6
 

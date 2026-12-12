@@ -2,12 +2,13 @@
 
 How few weighted one-to-one assignments reproduce a given table **exactly**? We study the QOBLIB instances with positive integer weights. We track published bounds for the entire benchmark and run one research problem at a time.
 
-[All 375 cases](DASHBOARD.md) · [Challenge list](benchmarks/challenges.md) · [Method](documentation/method.md) · [Roadmap](ROADMAP.md) · [Session handoff](HANDOFF.md)
+[All 375 cases](DASHBOARD.md) · [Remaining gaps](DASHBOARD.md#remaining-gaps) · [Challenge list](benchmarks/challenges.md) · [Method](documentation/method.md) · [Roadmap](ROADMAP.md) · [Session handoff](HANDOFF.md)
 
 | Instance | Published interval | Project result | Evidence |
 |---|---:|---|---|
 | B5_25_2 | 13–14 | 14 by exhaustive search | [Imported study](problems/birkhoff-dense-5-2/README.md) |
 | B5_25_5 | 13–14 | 14 by exhaustive search | [Proof and replay](problems/birkhoff-dense-5-5/PROOF.md) |
+| B5_25_10 | 13–14 | 14-term construction, searches running | [Research log](problems/birkhoff-dense-5-10/PROGRESS.md) |
 
 The original [B5_25_2 repository](https://github.com/MiguelMironSilva/birkhoff-dense-5-2/tree/89706c22d9af8c0096cc68141e6c53198ff7df0c) remains separate. Its tracked tree is preserved at `problems/birkhoff-dense-5-2`, including the original programs, tests and logs.
 
@@ -19,6 +20,8 @@ Use Linux, GCC with C++20 support, Python 3.10+ and Bash. No third-party librari
 python3 solver/check.py problems/birkhoff-dense-5-2
 python3 solver/check.py problems/birkhoff-dense-5-5
 python3 solver/construct.py problems/birkhoff-dense-5-5
+python3 solver/check.py problems/birkhoff-dense-5-10
+python3 solver/construct.py problems/birkhoff-dense-5-10 --width 1500 --seed 8
 tests/run.sh
 tests/release.sh
 python3 solver/run.py problems/birkhoff-dense-5-5 report

@@ -10,5 +10,11 @@
     "upper": 14,
     "status": "Computed optimum",
     "evidence": "problems/birkhoff-dense-5-5/PROOF.md"
+  },
+  "B5_25_10": {
+    "lower": 13,
+    "upper": 14,
+    "status": "Witness verified, search running",
+    "evidence": "problems/birkhoff-dense-5-10/PROGRESS.md"
   }
 }

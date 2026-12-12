@@ -80,11 +80,23 @@ def generate():
     results = sum(r['project_lower']!='' and r['project_lower']==r['project_upper'] for r in rows)
     assert not any(r['project_lower']!='' and r['published_lower']==r['published_upper'] for r in rows)
     active = [r for r in rows if r['challenge']]
+    unresolved = [r for r in rows if r['published_lower']<r['published_upper']
+                  and (r['project_lower']=='' or r['project_lower']<r['project_upper'])]
+    gaps = Counter((r['family'], r['n']) for r in unresolved)
+    listed = Counter((r['family'], r['n']) for r in unresolved if r['challenge'])
+    remaining = ['| Family | Size | Remaining gaps | Also on site |',
+                 '|---|---:|---:|---:|']
+    for family, n in sorted(gaps):
+        anchor = family.lower()+'-'+str(n)+'--'+str(n)
+        remaining.append(f'| {family} | [{n} × {n}](#{anchor}) | {gaps[family, n]} | {listed[family, n]} |')
+    remaining.append(f'| **Total** | | **{len(unresolved)}** | **{sum(listed.values())}** |')
     title = ['# Birkhoff benchmark dashboard',
              f'**{len(rows)} instances** · {published} with matching published bounds · {results} closed here · {len(rows)-published-results} remaining gaps',
              '[Challenge subset](benchmarks/challenges.md) · [Download CSV](benchmarks/dashboard.csv) · [Sources and definitions](benchmarks/README.md)',
-             'Snapshot of 11 December 2026. Bounds are inclusive. A single value indicates matching bounds. A dash means no entry for that source. Linked case names open the challenge. Project results link to the evidence.',
-             '## Project results', table([r for r in rows if r['evidence']], '')]
+             'Snapshot of 12 December 2026. Bounds are inclusive. A single value indicates matching bounds. A dash means no entry for that source. Linked case names open the challenge. Project results link to the evidence.',
+             '## Project results', table([r for r in rows if r['evidence']], ''),
+             '## Remaining gaps', 'Only sizes with an open interval in the tracked sources appear here. The site subset is included in the benchmark total.',
+             '\n'.join(remaining)]
     for family in ['Dense','Sparse']:
         group = [r for r in rows if r['family']==family]
         title.append(f'## {family} matrices')
@@ -97,7 +109,13 @@ def generate():
 
 Bounds refer to positive integer weights. Published optima incorporate Schicker's results on dense 5 × 5 cases. A site score verifies a construction only.
 
-{table(active, '../')}
+## Remaining gaps
+
+{table([r for r in unresolved if r['challenge']], '../')}
+
+## Matching bounds
+
+{table([r for r in active if r not in unresolved], '../')}
 """
 
 
