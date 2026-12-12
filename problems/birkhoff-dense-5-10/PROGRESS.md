@@ -23,3 +23,7 @@ python3 solver/construct.py problems/birkhoff-dense-5-10 --width 1500 --seed 8
 ## Validation
 
 The solver controls passed for 10 through 13 terms, including twelve positive controls per solver at 13 terms, six end-to-end cases and the interrupted-run and invalid-checkpoint tests. A separate [projection test](../../tests/projections.py) exercised the configured orders for this instance on two synthetic 13-term examples. One had three-line rank 10 and required additional constraints from the fourth line. The other reached rank 13 after three lines. Both engines detected both solutions.
+
+## Column search
+
+The column order was 2, 1, 3, 0, 4. The [128 parts](checkpoints/search/counts.tsv) cover 59,029 distinct supports. There were 892, 4,906, 12,552, 19,689 and 20,990 supports at sizes 9 through 13 respectively. Positive edge multiplicities yielded 2,606,550 cases. The solver tested 1,908,798,882 last-parameter equations and performed 204,537,744 fixed-weight checks, including repeated calls. No 13-term construction or unresolved leaf was found. Python independently recomputed the case count of every part.
