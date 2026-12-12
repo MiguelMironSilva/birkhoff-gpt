@@ -28,3 +28,11 @@ The computations used two workers under Linux x86-64, GCC 14.2 and Python 3.12. 
 ## Thirteen terms, column search
 
 The [column run](checkpoints/search/counts.tsv) finished all 128 parts with no solutions or unresolved systems. With columns in order 3, 0, 4, 1, 2, the support counts for sizes 9–13 were 1,076, 5,918, 15,024, 23,223 and 24,254. These 69,495 supports gave 3,129,094 multigraphs. The program tested 2,589,498,164 final equations and ran 302,609,358 fixed-weight checks. The independent count matched all 128 part sizes.
+
+## Thirteen terms, row audit
+
+The [row audit](checkpoints/audit/counts.tsv) finished all 128 parts with no solutions or unresolved systems. The line order was 4, 2, 0, 1, 3. There were 1,128, 6,204, 15,728, 24,246 and 25,224 supports at sizes 9–13. These 72,530 supports gave 3,277,464 multigraphs. The program tested 2,677,019,898 final equations and made 289,949,534 fixed-weight checks. The independent count matched every part. No sweep reported an arithmetic error or process failure.
+
+## Conclusion and site result
+
+The [computer-assisted lower bound](PROOF.md) and the [verified construction](data/witness.json) agree at 14. On 12 December 2026, Solve Open Problems accepted submission `a53b335b-a117-4a20-a124-107b15769114` as a valid match at 14 terms for zero points. Its checker verifies only the construction. The lease ended automatically.

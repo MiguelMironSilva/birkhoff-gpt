@@ -20,5 +20,8 @@ verify_case() {
     python3 solver/run.py "$folder" report
 }
 verify_case birkhoff-dense-5-5 500 0
+verify_case birkhoff-dense-5-6 1500 0
+python3 solver/run.py problems/birkhoff-dense-5-6 report --terms 12
 verify_case birkhoff-dense-5-10 1500 8
 python3 benchmarks/dashboard.py --check
+python3 benchmarks/verify_dense5.py

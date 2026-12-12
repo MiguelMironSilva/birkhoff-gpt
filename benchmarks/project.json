@@ -11,6 +11,12 @@
     "status": "Computed optimum",
     "evidence": "problems/birkhoff-dense-5-5/PROOF.md"
   },
+  "B5_25_6": {
+    "lower": 14,
+    "upper": 14,
+    "status": "Computed optimum",
+    "evidence": "problems/birkhoff-dense-5-6/PROOF.md"
+  },
   "B5_25_10": {
     "lower": 14,
     "upper": 14,
