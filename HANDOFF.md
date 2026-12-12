@@ -1,9 +1,5 @@
-# Paused after B5_25_10
+# Active case B5_25_6
 
-12 December 2026. Wait for the owner's instruction before starting another benchmark. No active search or site lease remains.
+12 December 2026. The owner requested completion of the final dense 5 × 5 case and a wrap-up of that set. Do not start a larger case.
 
-- [B5_25_10](problems/birkhoff-dense-5-10/PROOF.md) has an integer minimum of 14 by exhaustive computation. Solve Open Problems verified the 14-term match. The lower bound remains available for independent review.
-- [B5_25_2](problems/birkhoff-dense-5-2/README.md) and [B5_25_5](problems/birkhoff-dense-5-5/PROOF.md) are preserved from v1.0.0.
-- Run `tests/release.sh` to check the evidence and `tests/run.sh` for the controls. Follow each proof's replay instructions to recompute the searches.
-
-B5_25_6 is the only remaining dense 5 × 5 gap in the [tracked sources](benchmarks/README.md). Its published bounds are 12–14. Recheck them when authorized to continue. Follow the [roadmap](ROADMAP.md) and keep credentials and leases outside the repository.
+The 12-term test is complete and negative. Verify it with `python3 solver/run.py problems/birkhoff-dense-5-6 report --terms 12`. The 13-term run uses the default plan. If interrupted, first read the [log](problems/birkhoff-dense-5-6/PROGRESS.md), then run `python3 solver/run.py problems/birkhoff-dense-5-6 resume` with no other checkpoint writers. Inspect any stop files, verify the shortest witness and check the lower bound before releasing the result. Keep lease files and credentials out of Git.

@@ -81,8 +81,11 @@ def atomic(path, text):
     os.replace(f.name, path)
 
 
-def run(folder, engine, mode, base, jobs):
+def run(folder, engine, mode, base, jobs, terms=None):
     plan, matrix = read_case(folder)
+    if terms is not None:
+        require(10 <= terms <= min(13, sum(matrix[0])), 'Unsupported term count')
+        plan = dict(plan, terms=terms)
     k, parts = plan['terms'], plan['parts']
     source = ROOT / 'solver' / (engine + '.cpp')
     flags = FLAGS + [f'-DTERMS={k}']
@@ -156,9 +159,12 @@ if __name__ == '__main__':
     cli.add_argument('--engine', choices=ENGINES+['both'], default='both')
     cli.add_argument('--jobs', type=int, default=2)
     cli.add_argument('--output', type=Path, help='Use a specific checkpoint directory for resume or report')
+    cli.add_argument('--terms', type=int, choices=range(10,14),
+                     help='Override the plan count and use checkpoints-K for that sweep')
     opt = cli.parse_args()
     folder = opt.problem.resolve()
-    base = opt.output or folder / 'checkpoints'
+    checkpoint_dir = 'checkpoints' if opt.terms is None else f'checkpoints-{opt.terms}'
+    base = opt.output or folder / checkpoint_dir
     if opt.output and opt.mode=='replay':
         cli.error('Use resume for an explicit checkpoint directory')
     if opt.mode == 'replay':
@@ -166,4 +172,4 @@ if __name__ == '__main__':
         base = Path(tempfile.mkdtemp(prefix='replay-', dir=ROOT/'build'))
         print('Fresh replay', base, flush=True)
     for e in (ENGINES if opt.engine=='both' else [opt.engine]):
-        run(folder, e, opt.mode, base, opt.jobs)
+        run(folder, e, opt.mode, base, opt.jobs, opt.terms)

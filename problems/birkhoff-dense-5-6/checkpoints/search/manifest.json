@@ -1,0 +1,21 @@
+{
+  "case": "B5_25_6",
+  "engine": "search",
+  "terms": 13,
+  "source_sha256": "262ec9923beb4f78fb95d2b5295aa5fd57740ddd26a8f82c4444442ddbbd6c25",
+  "run_sha256": "96f03ca7a3cd6140341c79e6ca5e563444f4b64c681b80df8f079ce9ce5c4de9",
+  "columns_or_rows": [
+    3,
+    0,
+    4,
+    1,
+    2
+  ],
+  "parts": 128,
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-DTERMS=13"
+  ]
+}

@@ -26,18 +26,19 @@ with tempfile.TemporaryDirectory() as name:
     (case/'data').mkdir()
     shutil.copy(problem/'data/instance.json', case/'data')
     plan = json.loads((problem/'plan.json').read_text())
-    plan.update(terms=10, parts=3)
+    plan.update(parts=3)
     (case/'plan.json').write_text(json.dumps(plan))
-    invoke(case, 'resume')
-    file = case/'checkpoints/search/counts.tsv'
+    invoke(case, 'resume', '--terms', '10')
+    assert not (case/'checkpoints').exists()
+    file = case/'checkpoints-10/search/counts.tsv'
     data = file.read_text()
     file.write_text(data[:data.rindex('\n', 0, -1)+1])
-    invoke(case, 'resume', '--engine', 'search')
+    invoke(case, 'resume', '--engine', 'search', '--terms', '10')
     assert file.read_text() == data
     file.write_text(data + data.splitlines()[-1] + '\n')
-    invoke(case, 'report', '--engine', 'search', failure='Invalid part')
+    invoke(case, 'report', '--engine', 'search', '--terms', '10', failure='Invalid part')
     file.write_text(data)
     plan['parts'] += 1
     (case/'plan.json').write_text(json.dumps(plan))
-    invoke(case, 'resume', failure='Checkpoint mismatch')
+    invoke(case, 'resume', '--terms', '10', failure='Checkpoint mismatch')
 print('Passed interrupted run, duplicate count and stale manifest checks')

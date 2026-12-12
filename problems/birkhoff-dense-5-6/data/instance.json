@@ -1,0 +1,42 @@
+{
+  "case": "B5_25_6",
+  "scale": 10000,
+  "matrix": [
+    [
+      2939,
+      2508,
+      1705,
+      1785,
+      1063
+    ],
+    [
+      1764,
+      1074,
+      1579,
+      3993,
+      1590
+    ],
+    [
+      461,
+      3510,
+      2496,
+      1399,
+      2134
+    ],
+    [
+      2319,
+      1007,
+      1257,
+      2124,
+      3293
+    ],
+    [
+      2517,
+      1901,
+      2963,
+      699,
+      1920
+    ]
+  ],
+  "licence": "MIT, Copyright (c) 2026 András Czégel. See LICENSE.txt. baseline.txt converts results/final/B5_25_6/B5_25_6_solution.json (https://github.com/tg90000/rcs-birkhoff/blob/a9f1864f0104c26f2fd8434a44de79e4e6644602/results/final/B5_25_6/B5_25_6_solution.json) to pairs of a weight and a zero-based permutation. instance.json reshapes matrix 6 of the QOBLIB file 03-birkhoff/instances/qbench_05_dense.json (https://github.com/ZIB-AOPT/QOBLIB/blob/55384509a610f040bea517a6c16079ce5c4edf0d/03-birkhoff/instances/qbench_05_dense.json) into rows. QOBLIB data use CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) under https://github.com/ZIB-AOPT/QOBLIB/blob/55384509a610f040bea517a6c16079ce5c4edf0d/LICENSE.data."
+}

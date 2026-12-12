@@ -4,6 +4,7 @@ These tests use the same executable inputs as solver/run.py. Python obtains
 the correct part indices independently from a planted set of permutations.
 """
 import json
+import sys
 import subprocess
 
 from end_to_end import parts
@@ -40,11 +41,15 @@ def positive(plan, lines, rows):
 
 
 if __name__ == '__main__':
-    controls = [data for i, data in enumerate(examples(13)) if i in (4, 5)]
+    k = int(sys.argv[1]) if len(sys.argv)>1 else 13
+    indices = (4, 5) if k == 13 else (0,)
+    controls = [data for i, data in enumerate(examples(k)) if i in indices]
+    assert len(controls) == len(indices)
     for path in sorted((ROOT / 'problems').glob('*/plan.json')):
         config, _ = read_case(path.parent)
-        if config['terms'] != 13:
-            continue  # control_* is built for 13 in the last iteration of run.sh
+        if config['terms'] != k and not (path.parent / f'checkpoints-{k}').is_dir():
+            continue
+        config = dict(config, terms=k)
         for (edges, rank), lines, rows in controls:
             positive(config, lines, rows)
-            print(config['case'], 'both plan adapters passed, projected rank', rank)
+            print(config['case'], k, 'terms, both plan adapters passed, projected rank', rank)
