@@ -1,9 +1,7 @@
-# Paused after B5_25_5
+# Active case B5_25_10
 
-11 December 2026. **Wait for the owner before starting another benchmark.** No calculations or site leases remain active.
+12 December 2026. Work on this case only. The other open dense order-five instance, B5_25_6, is on hold until the owner authorizes another round.
 
-- The [original 5-2 work](problems/birkhoff-dense-5-2/README.md) is preserved unchanged.
-- The [5-5 computation](problems/birkhoff-dense-5-5/PROOF.md) establishes an integer minimum of 14. Both projections finished with no undecided cases. Solve Open Problems accepted our 14-term construction as a record match. The site does not verify the lower bound.
-- Run `tests/release.sh` for the saved evidence, `tests/run.sh` for the controls or the case-specific replay instructions for a new exhaustive run.
+If interrupted, read [the research log](problems/birkhoff-dense-5-10/PROGRESS.md), then run `python3 solver/run.py problems/birkhoff-dense-5-10 resume`. Never run two writers on the same checkpoint directory. Review any stop files before continuing. Require both sweeps and the exact witness check before publishing an exclusion. Follow the [release checklist](ROADMAP.md), then pause and report.
 
-Consult the [dashboard](DASHBOARD.md) and [roadmap](ROADMAP.md) after authorization to continue. Recheck current records before selecting one target. Never store private tokens, lease files or site credentials in Git. Publish a tagged release and pause again after each new solution.
+B5_25_2 and B5_25_5 were completed in v1.0.0. Keep authentication material and leases outside the repository.

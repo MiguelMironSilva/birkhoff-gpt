@@ -1,0 +1,15 @@
+# B5_25_10 research log
+
+12 December 2026. [Site challenge](https://solveopenproblems.com/p/birkhoff-dense-5-10) · [Matrix and source credits](data/instance.json) · [Plan](plan.json)
+
+## Starting point
+
+[Czégel, Table 8](https://arxiv.org/html/2610.25837v2#A4.T8) gives an integer lower bound of 13 and an upper bound of 14. [Schicker's earlier run](https://github.com/ZIB-AOPT/QOBLIB/tree/55384509a610f040bea517a6c16079ce5c4edf0d/03-birkhoff/submissions/20260111_MIP_Schicker/B5_25_10) reports 12–14. The site's current score was 14. All 25 entries match case 10 of the dense order-five QOBLIB input at that revision.
+
+## Search design
+
+The first sweep projects onto columns 2 and 1, the second onto rows 4 and 1. Both pairs have no common proper nonempty subset sum. We chose the pairs with the fewest eligible multigraphs of their orientation, then timed sample parts to choose the third line. Indices start at zero. Each sweep covers all 13-term possibilities separately, including repeated permutations. See the [coverage argument](../../documentation/method.md).
+
+## Constructive search
+
+The beam search used the input matrix alone. Width 500 and seeds 0–8 did not reach 14. Width 1,500 and seed 1 recovered the published weighted terms, with the first two in reverse order. A repeated construction provides an upper bound only.
