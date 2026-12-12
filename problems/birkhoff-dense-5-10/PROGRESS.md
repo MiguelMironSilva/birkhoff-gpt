@@ -19,3 +19,7 @@ At width 1,500 with seed 8 the same program produced [a distinct witness](data/w
 ```bash
 python3 solver/construct.py problems/birkhoff-dense-5-10 --width 1500 --seed 8
 ```
+
+## Validation
+
+The solver controls passed for 10 through 13 terms, including twelve positive controls per solver at 13 terms, six end-to-end cases and the interrupted-run and invalid-checkpoint tests. A separate [projection test](../../tests/projections.py) exercised the configured orders for this instance on two synthetic 13-term examples. One had three-line rank 10 and required additional constraints from the fourth line. The other reached rank 13 after three lines. Both engines detected both solutions.

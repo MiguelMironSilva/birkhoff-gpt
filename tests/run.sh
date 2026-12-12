@@ -14,3 +14,4 @@ for k in 10 11 12 13; do
 done
 python3 benchmarks/dashboard.py --check
 python3 tests/checkpoints.py
+python3 tests/projections.py
