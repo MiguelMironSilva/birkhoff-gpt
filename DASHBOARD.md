@@ -1,6 +1,6 @@
 # Birkhoff benchmark dashboard
 
-**375 instances** · 213 with matching published bounds · 2 closed here · 160 remaining gaps
+**375 instances** · 213 with matching published bounds · 3 closed here · 159 remaining gaps
 
 [Challenge subset](benchmarks/challenges.md) · [Download CSV](benchmarks/dashboard.csv) · [Sources and definitions](benchmarks/README.md)
 
@@ -12,7 +12,7 @@ Snapshot of 12 December 2026. Bounds are inclusive. A single value indicates mat
 |---|---:|---:|---:|---|
 | [B5_25_2](https://solveopenproblems.com/p/birkhoff-dense-5-2) | 13–14 | 14 | 14 | [Imported optimum](problems/birkhoff-dense-5-2/README.md) |
 | [B5_25_5](https://solveopenproblems.com/p/birkhoff-dense-5-5) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-5/PROOF.md) |
-| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-10/PROGRESS.md) |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-10/PROOF.md) |
 
 ## Remaining gaps
 
@@ -20,7 +20,7 @@ Only sizes with an open interval in the tracked sources appear here. The site su
 
 | Family | Size | Remaining gaps | Also on site |
 |---|---:|---:|---:|
-| Dense | [5 × 5](#dense-5--5) | 2 | 2 |
+| Dense | [5 × 5](#dense-5--5) | 1 | 1 |
 | Dense | [6 × 6](#dense-6--6) | 10 | 10 |
 | Dense | [7 × 7](#dense-7--7) | 10 | 5 |
 | Dense | [8 × 8](#dense-8--8) | 10 | 6 |
@@ -38,7 +38,7 @@ Only sizes with an open interval in the tracked sources appear here. The site su
 | Dense | [64 × 64](#dense-64--64) | 10 | 0 |
 | Dense | [100 × 100](#dense-100--100) | 5 | 0 |
 | Sparse | [100 × 100](#sparse-100--100) | 3 | 0 |
-| **Total** | | **160** | **23** |
+| **Total** | | **159** | **22** |
 
 ## Dense matrices
 
@@ -85,7 +85,7 @@ Only sizes with an open interval in the tracked sources appear here. The site su
 | [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
 | [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |
 | [B5_25_9](https://solveopenproblems.com/p/birkhoff-dense-5-9) | 14 | 14 | — | Published optimum |
-| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](problems/birkhoff-dense-5-10/PROGRESS.md) |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 14 | [Computed optimum](problems/birkhoff-dense-5-10/PROOF.md) |
 
 ### Dense 6 × 6
 

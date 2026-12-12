@@ -8,7 +8,9 @@ How few weighted one-to-one assignments reproduce a given table **exactly**? We 
 |---|---:|---|---|
 | B5_25_2 | 13–14 | 14 by exhaustive search | [Imported study](problems/birkhoff-dense-5-2/README.md) |
 | B5_25_5 | 13–14 | 14 by exhaustive search | [Proof and replay](problems/birkhoff-dense-5-5/PROOF.md) |
-| B5_25_10 | 13–14 | 14-term construction, searches running | [Research log](problems/birkhoff-dense-5-10/PROGRESS.md) |
+| B5_25_10 | 13–14 | 14 by exhaustive search | [Proof and replay](problems/birkhoff-dense-5-10/PROOF.md) |
+
+**Nine of ten** dense 5 × 5 cases now have matching bounds in the tracked sources and project results. The remaining case is [B5_25_6](https://solveopenproblems.com/p/birkhoff-dense-5-6), with bounds 12–14.
 
 The original [B5_25_2 repository](https://github.com/MiguelMironSilva/birkhoff-dense-5-2/tree/89706c22d9af8c0096cc68141e6c53198ff7df0c) remains separate. Its tracked tree is preserved at `problems/birkhoff-dense-5-2`, including the original programs, tests and logs.
 
@@ -24,8 +26,8 @@ python3 solver/check.py problems/birkhoff-dense-5-10
 python3 solver/construct.py problems/birkhoff-dense-5-10 --width 1500 --seed 8
 tests/run.sh
 tests/release.sh
-python3 solver/run.py problems/birkhoff-dense-5-5 report
-python3 solver/run.py problems/birkhoff-dense-5-5 replay --jobs 2
+python3 solver/run.py problems/birkhoff-dense-5-10 report
+python3 solver/run.py problems/birkhoff-dense-5-10 replay --jobs 2
 ```
 
 The checker compares every entry of the reconstructed matrix. The report reads existing checkpoints and independently counts the expected cases. A replay starts both exact searches again in a fresh build directory. Resume an interrupted replay with the same problem and the arguments `resume --output PATH_PRINTED_AT_START`. Use `resume` in place of `replay` to complete the tracked run. For the original case run `problems/birkhoff-dense-5-2/reproduce.sh`.

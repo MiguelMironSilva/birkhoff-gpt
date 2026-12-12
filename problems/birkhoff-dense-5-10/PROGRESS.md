@@ -27,3 +27,13 @@ The solver controls passed for 10 through 13 terms, including twelve positive co
 ## Column search
 
 The column order was 2, 1, 3, 0, 4. The [128 parts](checkpoints/search/counts.tsv) cover 59,029 distinct supports. There were 892, 4,906, 12,552, 19,689 and 20,990 supports at sizes 9 through 13 respectively. Positive edge multiplicities yielded 2,606,550 cases. The solver tested 1,908,798,882 last-parameter equations and performed 204,537,744 fixed-weight checks, including repeated calls. No 13-term construction or unresolved leaf was found. Python independently recomputed the case count of every part.
+
+## Row audit
+
+The order was 4, 1, 0, 2, 3. The [128 parts](checkpoints/audit/counts.tsv) covered 61,430 distinct supports. Counts at sizes 9 through 13 were 936, 5,148, 13,136, 20,502 and 21,708. This gives 2,730,588 cases including multiplicities. The audit tested 2,070,007,263 last-parameter equations and performed 227,110,645 fixed-weight checks. None of the cases led to a possible answer or an unresolved system. Python verified all part sizes. Neither sweep encountered an arithmetic or process error.
+
+## Reproducibility and site result
+
+The two sweeps used the unmodified v1.0.0 solver sources, GCC 14.2, Python 3.12.14 and two CPU cores under Linux x86-64. The controls also passed from a fresh clone at commit 90b749f. See the [proof and replay instructions](PROOF.md).
+
+On 12 December 2026, Solve Open Problems accepted submission `f3b82a2c-a761-4abb-82a8-881c44972321` as a 14-term match for the record, worth zero points. The checker validates the construction only. The exclusion of 13 is a separate computational result.

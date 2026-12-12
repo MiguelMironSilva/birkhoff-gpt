@@ -9,7 +9,6 @@ Bounds refer to positive integer weights. Published optima incorporate Schicker'
 | Case | Published bounds | Site best | Project bounds | Verification |
 |---|---:|---:|---:|---|
 | [B5_25_6](https://solveopenproblems.com/p/birkhoff-dense-5-6) | 12–14 | 14 | — | Unexamined |
-| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 13–14 | [Witness verified, search running](../problems/birkhoff-dense-5-10/PROGRESS.md) |
 | [B6_36_1](https://solveopenproblems.com/p/birkhoff-dense-6-1) | 14–19 | 19 | — | Unexamined |
 | [B6_36_2](https://solveopenproblems.com/p/birkhoff-dense-6-2) | 14–19 | 19 | — | Unexamined |
 | [B6_36_3](https://solveopenproblems.com/p/birkhoff-dense-6-3) | 13–19 | 19 | — | Unexamined |
@@ -43,3 +42,4 @@ Bounds refer to positive integer weights. Published optima incorporate Schicker'
 | [B5_25_7](https://solveopenproblems.com/p/birkhoff-dense-5-7) | 14 | 14 | — | Published optimum |
 | [B5_25_8](https://solveopenproblems.com/p/birkhoff-dense-5-8) | 14 | 14 | — | Published optimum |
 | [B5_25_9](https://solveopenproblems.com/p/birkhoff-dense-5-9) | 14 | 14 | — | Published optimum |
+| [B5_25_10](https://solveopenproblems.com/p/birkhoff-dense-5-10) | 13–14 | 14 | 14 | [Computed optimum](../problems/birkhoff-dense-5-10/PROOF.md) |
